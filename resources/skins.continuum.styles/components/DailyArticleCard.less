@@ -27,18 +27,19 @@
 .daily-article-card__image-link {
 	display: block;
 	min-height: 100%;
+	.daily-article-card__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
 }
 
-.daily-article-card__image {
-	display: block;
-	width: 420px;
-	height: 100%;
-	object-fit: cover;
-}
+
 
 .daily-article-card__body {
 	padding: 1.25rem 1.25rem 1.5rem;
-	height: 100vh;
+	height: 25rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -116,20 +117,21 @@ a.daily-article-card__button:visited {
 .weekly-article-carousel .daily-article-card__image-link {
 	display: block;
 	min-height: 15rem;
+	.weekly-article-carousel .daily-article-card__image {
+		display: block;
+		width: 100% !important;
+		height: 100% !important;
+		object-fit: cover;
+	}
 }
 
-.weekly-article-carousel .daily-article-card__image {
-	display: block;
-	width: 420px !important;
-	height: 100% !important;
-	object-fit: cover;
-}
+
 
 .weekly-article-carousel .daily-article-card__body {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	height: 100vh;
+	height: 25rem !important;
 	gap: 0.75rem;
 	padding: 1.5rem;
 }
