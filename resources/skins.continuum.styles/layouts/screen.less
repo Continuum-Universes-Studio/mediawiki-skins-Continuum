@@ -120,8 +120,63 @@ body {
 	padding-top: 0.05px;
 	padding-left: @padding-horizontal-page-container;
 	padding-right: @padding-horizontal-page-container;
-	background: @bg-body;
+	background-color: @bg-body;
+	background-image:
+		radial-gradient(1.5px 1.5px at 7% 18%, rgba(255, 255, 255, 0.76) 50%, transparent 100%),
+		radial-gradient(1px 1px at 29% 67%, rgba(255, 255, 255, 0.56) 50%, transparent 100%),
+		radial-gradient(2px 2px at 53% 32%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+		radial-gradient(1px 1px at 76% 81%, rgba(255, 255, 255, 0.58) 50%, transparent 100%),
+		radial-gradient(1.5px 1.5px at 91% 12%, rgba(255, 255, 255, 0.66) 50%, transparent 100%);
+	background-size: 380px 340px;
 	background-attachment: fixed;
+}
+
+.mw-page-container::before,
+.mw-page-container::after {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	content: '';
+	pointer-events: none;
+	background-repeat: repeat;
+}
+
+.mw-page-container::before {
+	background-image:
+		radial-gradient(2px 2px at 15% 39%, rgba(255, 255, 255, 0.86) 50%, transparent 100%),
+		radial-gradient(1px 1px at 42% 88%, rgba(255, 255, 255, 0.74) 50%, transparent 100%),
+		radial-gradient(1.5px 1.5px at 68% 14%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+		radial-gradient(1px 1px at 87% 56%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+	background-size: 460px 390px;
+	opacity: 0.55;
+	animation: continuum-star-twinkle 5.6s ease-in-out infinite;
+}
+
+.mw-page-container::after {
+	background-image:
+		radial-gradient(2px 2px at 23% 24%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+		radial-gradient(1px 1px at 59% 71%, rgba(255, 255, 255, 0.78) 50%, transparent 100%),
+		radial-gradient(1.5px 1.5px at 81% 36%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+	background-size: 570px 470px;
+	opacity: 0.35;
+	animation: continuum-star-twinkle 7.3s ease-in-out -2.1s infinite;
+}
+
+@keyframes continuum-star-twinkle {
+	0%,
+	100% {
+		opacity: 0.25;
+	}
+	50% {
+		opacity: 0.8;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mw-page-container::before,
+	.mw-page-container::after {
+		animation: none;
+	}
 }
 
 @media ( min-width: @min-width-breakpoint-desktop ) {

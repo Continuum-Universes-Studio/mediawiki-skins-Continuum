@@ -106,8 +106,10 @@ a.daily-article-card__button:visited {
 
 .weekly-article-carousel .daily-article-card {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: stretch;
+	width: 100%;
+	box-sizing: border-box;
 	overflow: hidden;
 	border: 1px solid var(--accent-primary);
 	border-radius: 0.5rem;
@@ -117,12 +119,14 @@ a.daily-article-card__button:visited {
 .weekly-article-carousel .daily-article-card__image-link {
 	display: block;
 	min-height: 15rem;
-	.weekly-article-carousel .daily-article-card__image {
-		display: block;
-		width: 100% !important;
-		height: 100% !important;
-		object-fit: cover;
-	}
+	overflow: hidden;
+}
+
+.weekly-article-carousel .daily-article-card__image {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover;
 }
 
 
@@ -131,9 +135,11 @@ a.daily-article-card__button:visited {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	height: 25rem !important;
+	min-height: 25rem;
+	height: auto !important;
+	box-sizing: border-box;
 	gap: 0.75rem;
-	padding: 1.5rem;
+	padding: clamp(1rem, 3vw, 1.5rem);
 }
 
 .weekly-article-carousel .daily-article-card__eyebrow {
@@ -174,6 +180,7 @@ a.daily-article-card__button:visited {
 	align-items: center;
 	justify-content: center;
 	gap: 1rem;
+	flex-wrap: wrap;
 	margin-top: 0.75rem;
 }
 
@@ -220,14 +227,37 @@ a.daily-article-card__button:visited {
 	outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
 	.weekly-article-carousel .daily-article-card {
 		grid-template-columns: 1fr;
 	}
 
-	.weekly-article-carousel .daily-article-card__image-link,
+	.weekly-article-carousel .daily-article-card__image-link {
+		min-height: 0;
+		aspect-ratio: 16 / 9;
+	}
+
 	.weekly-article-carousel .daily-article-card__image {
-		min-height: 12rem;
-		max-height: 18rem;
+		min-height: 0;
+		max-height: none;
+	}
+
+	.weekly-article-carousel .daily-article-card__body {
+		min-height: 0;
+	}
+
+	.weekly-article-carousel .daily-article-card__title {
+		font-size: clamp(1.25rem, 5vw, 1.5rem);
+	}
+}
+
+@media (max-width: 420px) {
+	.weekly-article-carousel .daily-article-card__body {
+		gap: 0.5rem;
+		padding: 1rem;
+	}
+
+	.weekly-article-carousel__controls {
+		gap: 0.65rem;
 	}
 }
