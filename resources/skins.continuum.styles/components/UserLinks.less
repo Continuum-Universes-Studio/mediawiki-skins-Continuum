@@ -115,8 +115,8 @@
 	max-width: unit( (155 / @font-size-browser / @font-size-small), em );
 	overflow: hidden;
 	text-overflow: ellipsis;
-	background: @bg-button !important;
-	border-radius: 8px;
+	background: transparent !important;
+	border-radius: 10px;
 	a {
 		color: @text-base !important;
 	}
@@ -134,4 +134,27 @@
 	@media ( min-width: @min-width-breakpoint-desktop-wide ) {
 		max-width: unit( (200 / @font-size-browser / @font-size-small), em );
 	}
+}
+
+body.skin-continuum .continuum-user-links-main #pt-userpage-2 {
+	padding: 0 !important;
+}
+
+body.skin-continuum .continuum-user-links-main #pt-userpage-2 a {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 2.5rem;
+	padding: 0.35rem 0.6rem !important;
+	border-radius: 10px;
+	background: transparent !important;
+	color: var(--text-base) !important;
+	font-size: 0.9rem;
+	line-height: 1.25;
+	text-decoration: none;
+}
+
+body.skin-continuum .continuum-user-links-main #pt-userpage-2 a:hover,
+body.skin-continuum .continuum-user-links-main #pt-userpage-2 a:focus-visible {
+	background: var(--bg-interactive) !important;
 }

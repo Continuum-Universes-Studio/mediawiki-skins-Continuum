@@ -10,6 +10,32 @@
 	}
 }
 
+body.skin-continuum .continuum-user-links-main #continuum-appearance-dropdown {
+	background: transparent;
+	border-radius: 10px;
+}
+
+body.skin-continuum .continuum-user-links-main #continuum-appearance-dropdown-label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 2.5rem;
+	height: 2.5rem;
+	min-width: 2.5rem;
+	min-height: 2.5rem;
+	padding: 0 !important;
+	border-color: transparent !important;
+	border-radius: 10px;
+	background: transparent !important;
+	color: var(--text-base) !important;
+}
+
+body.skin-continuum .continuum-user-links-main #continuum-appearance-dropdown-label:hover,
+body.skin-continuum .continuum-user-links-main #continuum-appearance-dropdown-checkbox:focus-visible + #continuum-appearance-dropdown-label {
+	background: var(--bg-interactive) !important;
+}
+
 .exclusion-notice {
 	color: @color-disabled;
 }
