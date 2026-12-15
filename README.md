@@ -12,6 +12,21 @@ See [skin.json](skin.json).
 
 Also see [configuration.md](doc/configuration/configuration.md)
 
+The top navigation defaults to one **Community Forum** link. Set
+`$wgContinuumPrimaryNavigation` in `LocalSettings.php` to choose the links and
+their order:
+
+```php
+$wgContinuumPrimaryNavigation = [
+	[ 'label' => 'Forum', 'page' => 'Special:WikiForum', 'primary' => true ],
+	[ 'label' => 'About', 'page' => 'Continuum Universes Wiki:About' ],
+	[ 'label' => 'Studio', 'url' => 'https://continuum-universes.com/' ],
+];
+```
+
+Use `page` for a local wiki title or `url` for an HTTPS link. The optional
+`primary` flag emphasizes a link. Set the array to `[]` to hide the row.
+
 Design
 ------
 

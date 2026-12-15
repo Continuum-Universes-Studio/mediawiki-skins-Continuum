@@ -565,28 +565,38 @@ class SkinContinuum extends SkinMustache {
 		}
 		// Pull the site message, parse wikitext → HTML, and expose it
 		$data['html-site-footer'] = $this->msg( 'footer' )->parse();
-		$mainPageTitle = Title::newFromTextThrow( 'Main Page' );
-		$wikiForumTitle = Title::newFromTextThrow( 'Special:WikiForum' );
+		$navigationItems = [];
+		foreach ( $config->get( 'ContinuumPrimaryNavigation' ) as $item ) {
+			if ( !is_array( $item ) ) {
+				continue;
+			}
+			$message = $item['message'] ?? null;
+			$label = is_string( $message ) && $message !== ''
+				? $this->msg( $message )->text()
+				: ( $item['label'] ?? '' );
+			if ( !is_string( $label ) || trim( $label ) === '' ) {
+				continue;
+			}
+			$href = null;
+			if ( isset( $item['page'] ) && is_string( $item['page'] ) ) {
+				$linkTitle = Title::newFromText( $item['page'] );
+				$href = $linkTitle ? $linkTitle->getLocalURL() : null;
+			} elseif ( isset( $item['url'] ) && is_string( $item['url'] ) &&
+				filter_var( $item['url'], FILTER_VALIDATE_URL ) &&
+				parse_url( $item['url'], PHP_URL_SCHEME ) === 'https' ) {
+				$href = $item['url'];
+			}
+			if ( $href === null ) {
+				continue;
+			}
+			$navigationItems[] = [
+				'label' => $label,
+				'href' => $href,
+				'is-primary' => !empty( $item['primary'] ),
+			];
+		}
 		return array_merge( $parentData, [
-			'data-primary-navigation' => [
-				[
-					'label' => $this->msg( 'continuum-primary-navigation-explore' )->text(),
-					'href' => $mainPageTitle->getLocalURL() . '#Read_something_now',
-				],
-				[
-					'label' => $this->msg( 'continuum-primary-navigation-universes' )->text(),
-					'href' => $mainPageTitle->getLocalURL() . '#Explore_by_universe',
-				],
-				[
-					'label' => $this->msg( 'continuum-primary-navigation-topics' )->text(),
-					'href' => $mainPageTitle->getLocalURL() . '#Important_topics',
-				],
-				[
-					'label' => $this->msg( 'continuum-primary-navigation-forum' )->text(),
-					'href' => $wikiForumTitle->getLocalURL(),
-					'is-primary' => true,
-				],
-			],
+			'data-primary-navigation' => $navigationItems ? [ 'items' => $navigationItems ] : null,
 			'is-language-in-content' => $this->isLanguagesInContent(),
 			'has-buttons-in-content-top' => $this->isLanguagesInContentAt( 'top' ) || $hasAddTopicButton,
 			'is-language-in-content-bottom' => $this->isLanguagesInContentAt( 'bottom' ),
