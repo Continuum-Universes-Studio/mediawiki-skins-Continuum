@@ -513,16 +513,6 @@
 		]
 	},
 	"config": {
-		"ContinuumPrimaryNavigation": {
-			"value": [
-				{
-					"message": "continuum-primary-navigation-forum",
-					"page": "Special:WikiForum",
-					"primary": true
-				}
-			],
-			"description": "@var array Links shown in the primary navigation. Each item accepts a label or message, a local page or HTTPS URL, and an optional primary flag. Set to [] to hide the navigation."
-		},
 		"ContinuumWrapTablesTemporary": {
 			"value": false,
 			"description": "@var bool deprecated compatibility setting; data tables now get a scroll wrapper by default"

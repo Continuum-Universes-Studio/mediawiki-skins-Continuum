@@ -7,7 +7,7 @@
 	</div>
 	<div class="continuum-header-end">
 		{{#data-search-box}}{{>SearchBox}}{{/data-search-box}}
+		{{#data-forum-link}}<a class="continuum-forum-link" href="{{href}}" aria-label="{{label}}" title="{{label}}"><i class="fas fa-comments" aria-hidden="true"></i></a>{{/data-forum-link}}
 		{{#data-continuum-user-links}}{{>UserLinks}}{{/data-continuum-user-links}}
 	</div>
 </header>
-{{#data-primary-navigation}}{{>PrimaryNavigation}}{{/data-primary-navigation}}

@@ -565,38 +565,11 @@ class SkinContinuum extends SkinMustache {
 		}
 		// Pull the site message, parse wikitext → HTML, and expose it
 		$data['html-site-footer'] = $this->msg( 'footer' )->parse();
-		$navigationItems = [];
-		foreach ( $config->get( 'ContinuumPrimaryNavigation' ) as $item ) {
-			if ( !is_array( $item ) ) {
-				continue;
-			}
-			$message = $item['message'] ?? null;
-			$label = is_string( $message ) && $message !== ''
-				? $this->msg( $message )->text()
-				: ( $item['label'] ?? '' );
-			if ( !is_string( $label ) || trim( $label ) === '' ) {
-				continue;
-			}
-			$href = null;
-			if ( isset( $item['page'] ) && is_string( $item['page'] ) ) {
-				$linkTitle = Title::newFromText( $item['page'] );
-				$href = $linkTitle ? $linkTitle->getLocalURL() : null;
-			} elseif ( isset( $item['url'] ) && is_string( $item['url'] ) &&
-				filter_var( $item['url'], FILTER_VALIDATE_URL ) &&
-				parse_url( $item['url'], PHP_URL_SCHEME ) === 'https' ) {
-				$href = $item['url'];
-			}
-			if ( $href === null ) {
-				continue;
-			}
-			$navigationItems[] = [
-				'label' => $label,
-				'href' => $href,
-				'is-primary' => !empty( $item['primary'] ),
-			];
-		}
 		return array_merge( $parentData, [
-			'data-primary-navigation' => $navigationItems ? [ 'items' => $navigationItems ] : null,
+			'data-forum-link' => [
+				'href' => Title::newFromTextThrow( 'Special:WikiForum' )->getLocalURL(),
+				'label' => $this->msg( 'continuum-forum-link-label' )->text(),
+			],
 			'is-language-in-content' => $this->isLanguagesInContent(),
 			'has-buttons-in-content-top' => $this->isLanguagesInContentAt( 'top' ) || $hasAddTopicButton,
 			'is-language-in-content-bottom' => $this->isLanguagesInContentAt( 'bottom' ),
