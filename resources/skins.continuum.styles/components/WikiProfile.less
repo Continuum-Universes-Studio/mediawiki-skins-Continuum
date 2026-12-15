@@ -1,0 +1,429 @@
+.wikiprofile {
+	max-width: 72rem;
+	margin: 0 auto 2rem;
+	color: var( --text-base, var( --color-base, #202122 ) );
+}
+
+.wikiprofile-full-page .firstHeading,
+.wikiprofile-full-page .mw-first-heading {
+	display: none;
+}
+
+.wikiprofile-portfolio {
+	--wikiprofile-surface: var( --bg-panel, var( --background-color-neutral-subtle, #f8f9fa ) );
+	--wikiprofile-accent: var( --accent-primary, var( --color-progressive, #36c ) );
+	--wikiprofile-muted: var( --text-subtle, var( --color-subtle, #54595d ) );
+	--wikiprofile-border: var( --border-color-subtle, #a2a9b1 );
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.wikiprofile-hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: 8.5rem minmax( 0, 1fr ) auto;
+	align-items: center;
+	gap: 1.6rem;
+	padding: clamp( 1.25rem, 3vw, 2.5rem );
+	background: var( --wikiprofile-surface );
+	background: radial-gradient( circle at 92% 8%, color-mix( in srgb, var( --wikiprofile-accent ) 18%, transparent ), transparent 42% ), var( --wikiprofile-surface );
+	border: 1px solid var( --wikiprofile-border );
+	border-radius: 1.25rem;
+	box-shadow: 0 16px 40px rgba( 0, 0, 0, 0.09 );
+}
+
+.wikiprofile-hero::before {
+	position: absolute;
+	top: 0;
+	left: 2rem;
+	width: 5rem;
+	height: 0.25rem;
+	background: var( --wikiprofile-accent );
+	border-radius: 0 0 1rem 1rem;
+	content: '';
+}
+
+.wikiprofile-avatar {
+	width: 8.5rem;
+	height: 8.5rem;
+	border: 4px solid var( --wikiprofile-accent );
+	border-radius: 50%;
+	background: var( --wikiprofile-accent );
+	box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.18 );
+	overflow: hidden;
+}
+
+.wikiprofile-avatar img,
+.wikiprofile-avatar-fallback {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.wikiprofile-avatar-fallback {
+	color: var( --bg-main, #fff );
+	font-size: 3.5rem;
+	font-weight: 700;
+}
+
+.wikiprofile-identity {
+	min-width: 0;
+}
+
+.wikiprofile-eyebrow {
+	color: var( --wikiprofile-accent );
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.wikiprofile-identity h1 {
+	margin: 0.3rem 0 0;
+	border: 0;
+	font-size: clamp( 2rem, 4vw, 3.3rem );
+	font-weight: 750;
+	line-height: 1.05;
+	word-break: break-word;
+}
+
+.wikiprofile-username {
+	margin: 0.45rem 0 0;
+	color: var( --wikiprofile-muted, #54595d );
+	font-size: 1rem;
+}
+
+.wikiprofile-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 1rem;
+}
+
+.wikiprofile-group-badge {
+	display: inline-block;
+	padding: 0.25rem 0.65rem;
+	border: 1px solid #b8c0c8;
+	border-radius: 8px;
+	background: #fff;
+	color: #202122;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.wikiprofile-edit-link {
+	align-self: start;
+	margin: 0;
+}
+
+.wikiprofile-edit-link a {
+	display: inline-block;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var( --wikiprofile-accent );
+	border-radius: 0.7rem;
+	color: var( --wikiprofile-accent );
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wikiprofile-edit-link a:hover {
+	background: var( --wikiprofile-accent );
+	color: var( --bg-main, #fff );
+}
+
+.wikiprofile-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+	margin: 1rem 0 1.35rem;
+}
+
+.wikiprofile-stat {
+	display: flex;
+	align-items: baseline;
+	gap: 0.55rem;
+	padding: 0.55rem 1rem;
+	border: 1px solid var( --wikiprofile-border );
+	border-radius: 0.75rem;
+	background: var( --wikiprofile-surface );
+	color: inherit;
+	text-decoration: none;
+}
+
+.wikiprofile-stat strong {
+	color: var( --wikiprofile-accent );
+	font-size: 1.3rem;
+}
+
+.wikiprofile-stat span {
+	color: var( --wikiprofile-muted );
+	font-size: 0.85rem;
+}
+
+.wikiprofile-layout {
+	display: grid;
+	grid-template-columns: minmax( 0, 1.6fr ) minmax( 16rem, 1fr );
+	align-items: start;
+	gap: 1.25rem;
+}
+
+.wikiprofile-primary,
+.wikiprofile-secondary {
+	display: grid;
+	gap: 1.25rem;
+	min-width: 0;
+}
+
+.wikiprofile-section {
+	min-width: 0;
+	padding: clamp( 1.1rem, 2vw, 1.6rem );
+	border: 1px solid var( --wikiprofile-border, #a2a9b1 );
+	border-radius: 1rem;
+	background: var( --wikiprofile-surface, #f8f9fa );
+}
+
+.wikiprofile-section h2 {
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+	font-size: 1.15rem;
+	font-weight: 750;
+}
+
+.wikiprofile-section p:last-child {
+	margin-bottom: 0;
+}
+
+.wikiprofile-section--about p {
+	font-size: 1.05rem;
+	line-height: 1.7;
+	white-space: pre-line;
+}
+
+.wikiprofile-featured-list,
+.wikiprofile-link-list,
+.wikiprofile-recent-list {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.wikiprofile-featured-list {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 12rem, 1fr ) );
+	gap: 0.7rem;
+}
+
+.wikiprofile-featured-list li {
+	min-width: 0;
+	padding: 1rem;
+	border: 1px solid var( --wikiprofile-border );
+	border-radius: 0.7rem;
+	background: var( --bg-main, #fff );
+}
+
+.wikiprofile-featured-list li a {
+	display: block;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+	text-decoration: none;
+}
+
+.wikiprofile-featured-list li a::after {
+	float: right;
+	margin-left: 0.5rem;
+	content: '↗';
+}
+
+.wikiprofile-recent-list li {
+	padding: 0.7rem 0 0.7rem 0.85rem;
+	border-left: 2px solid var( --wikiprofile-border );
+	line-height: 1.45;
+}
+
+.wikiprofile-recent-list li + li {
+	border-top: 1px solid var( --wikiprofile-border );
+}
+
+.wikiprofile-edit-time,
+.wikiprofile-preview-host {
+	display: block;
+	color: var( --wikiprofile-muted, #54595d );
+	font-size: 0.8rem;
+}
+
+.wikiprofile-more-link {
+	margin-top: 1rem;
+	font-weight: 700;
+}
+
+.wikiprofile-link-list li {
+	padding: 0.65rem 0;
+	border-bottom: 1px solid var( --wikiprofile-border, #a2a9b1 );
+	overflow-wrap: anywhere;
+}
+
+.wikiprofile-link-list li:last-child {
+	border-bottom: 0;
+}
+
+.wikiprofile-preview-description {
+	margin: 0.3rem 0 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.wikiprofile-userpage {
+	--wikiprofile-border: var( --border-color-subtle, #a2a9b1 );
+	padding: 1.3rem;
+	margin-bottom: 1.25rem;
+	border: 1px solid var( --wikiprofile-border );
+	border-radius: 1rem;
+	background: var( --bg-panel, var( --background-color-neutral-subtle, #f8f9fa ) );
+	box-shadow: 0 10px 28px rgba( 0, 0, 0, 0.07 );
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.wikiprofile-userpage::after {
+	display: block;
+	clear: both;
+	content: '';
+}
+
+.wikiprofile-userpage h2 {
+	margin: 0 0 0.35rem;
+	border: 0;
+	font-size: 1.55rem;
+}
+
+.wikiprofile-userpage img,
+.wikiprofile-userpage-avatar-fallback {
+	float: left;
+	width: 5.5rem;
+	height: 5.5rem;
+	margin: 0 1rem 0.7rem 0;
+	border: 3px solid var( --accent-primary, #36c );
+	border-radius: 50%;
+}
+
+.wikiprofile-userpage img {
+	object-fit: cover;
+}
+
+.wikiprofile-userpage-avatar-fallback {
+	display: grid;
+	place-items: center;
+	background: var( --accent-primary, #36c );
+	color: var( --bg-main, #fff );
+	font-size: 2rem;
+	font-weight: 700;
+}
+
+.wikiprofile-userpage-links {
+	font-weight: 700;
+}
+
+.wikiprofile-featured-mode {
+	margin: 0.5rem 0;
+}
+
+.wikiprofile-featured-mode label {
+	display: inline;
+	margin-left: 0.4rem;
+	font-weight: normal;
+}
+
+.wikiprofile-form-row {
+	max-width: 48rem;
+	margin: 1rem 0;
+}
+
+.wikiprofile-form-row label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+}
+
+.wikiprofile-form-row input,
+.wikiprofile-form-row textarea {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.wikiprofile-form-row input[type='radio'],
+.wikiprofile-form-row input[type='checkbox'] {
+	width: auto;
+}
+
+@media ( max-width: 760px ) {
+	.wikiprofile-hero {
+		grid-template-columns: 5.5rem minmax( 0, 1fr );
+		gap: 1rem;
+	}
+
+	.wikiprofile-avatar {
+		width: 5.5rem;
+		height: 5.5rem;
+	}
+
+	.wikiprofile-avatar-fallback {
+		font-size: 2.5rem;
+	}
+
+	.wikiprofile-edit-link {
+		grid-column: 1 / -1;
+	}
+
+	.wikiprofile-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media ( max-width: 430px ) {
+	.wikiprofile-hero {
+		grid-template-columns: 1fr;
+	}
+
+	.wikiprofile-featured-list {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Foundership */
+body.skin-continuum .wikiprofile-group-badge--loremaster-supreme,
+body.skin-continuum .wikiprofile-group-badge--grand-forgemaster {
+	background: #0077ff;
+	border-color: #0077ff;
+	color: #fff;
+}
+
+/* Site administration */
+body.skin-continuum .wikiprofile-group-badge--sysop,
+body.skin-continuum .wikiprofile-group-badge--admin {
+	background: #cc0000;
+	border-color: #cc0000;
+	color: #fff;
+}
+
+body.skin-continuum .wikiprofile-group-badge--bureaucrat {
+	background: #cc7700;
+	border-color: #cc7700;
+	color: #202122;
+}
+
+/* Creative roles */
+body.skin-continuum .wikiprofile-group-badge--loremaster,
+body.skin-continuum .wikiprofile-group-badge--forgemaster {
+	background: #11cc00;
+	border-color: #11cc00;
+	color: #202122;
+}
+
+body.skin-continuum .wikiprofile-group-badge--author {
+	background: #777;
+	border-color: #777;
+	color: #fff;
+}

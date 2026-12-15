@@ -1,64 +1,224 @@
-// forum.less
-@import '../variables.less';
-
-th.mw-wikiforum-title, th.mw-wikiforum-value, th.mw-wikiforum-lastpost  {
-    background-color: @bg-interactive;
-    border-top: 2px solid @accent-active;
-    border-bottom: 2px solid @accent-active;
-}
-td.mw-wikiforum-title {
-    background-color: @bg-alt;
-    color: @text-base;
-}
-.mw-wikiforum-frame {
-    clear: both;
-    width: 100%;
-    background: @bg-alt;
-    border: 1px solid var(--cu-component-line-strong);
-    border-radius: 12px;
-    border-collapse: separate;   /* allow radius */
-    overflow: hidden;            /* clip inner cells */
-}
-#mw-wikiforum-searchbox-border {
-    border: 1px solid @accent-primary;
-    width: 200px;
-    text-align: left;
-    background: @bg-alt;
-    border-radius: 8px;
-}
-.mw-wikiforum-admin, .mw-wikiforum-value, .mw-wikiforum-lastpost {
-    background: @bg-interactive;
-    color: @text-base;
-}
-td.mw-wikiforum-thread-main {
-    border: 1px solid @accent-alt;
-    background: @bg-interactive;
-}
-th.mw-wikiforum-thread-top{
-    border: 1px solid @accent-alt;
-    background: @bg-panel;
-}
-td.mw-wikiforum-thread-main, td.mw-wikiforum-thread-sub {
-    word-wrap: break-word;
-    word-break: normal;
-    table-layout: fixed;
+/* Continuum palette and controls for the flexible WikiForum layout. */
+.mw-body-content {
+	--forum-surface: var( --bg-interactive, #f8f9fa );
+	--forum-row: var( --bg-main, #fff );
+	--forum-row-hover: var( --bg-light, #f1f3f5 );
+	--forum-border: var( --cu-component-line-strong, var( --border-color-subtle, #a2a9b1 ) );
+	--forum-text: var( --text-base, #202122 );
+	--forum-muted: var( --text-subtle, #54595d );
+	--forum-accent: var( --accent-primary, #36c );
 }
 
-td.mw-wikiforum-value {
-    border-bottom: 1px solid #a3bfb1;
-    text-align: center;
-    font-family: @font-body;
-    font-size: 10px;
-    background-color: @bg-alt;
+.mw-body-content .mw-wikiforum-frame,
+.mw-body-content .mw-wikiforum-mainpage {
+	border: 1px solid var( --forum-border );
+	border-radius: 1rem;
+	background: var( --forum-row );
+	color: var( --forum-text );
+	box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.06 );
 }
-.mw-wikiforum-searchbox {
-    background: none;
-    border: none;
-    border-radius: 4px;
+
+.mw-body-content .mw-wikiforum-header-row {
+	border-bottom: 2px solid var( --forum-accent );
+	background: var( --forum-surface );
+	color: var( --forum-muted );
 }
-label {
-    border-radius: 4px;
+
+.mw-body-content .mw-wikiforum-header-row .mw-wikiforum-title {
+	color: var( --forum-text );
+	font-size: 1.05rem;
 }
-input#mw-wikiforum-searchbox-text {
-    border-radius: 4px;
+
+.mw-body-content .mw-wikiforum-list-item {
+	background: var( --forum-row );
+	color: var( --forum-text );
+	transition: background-color 120ms ease;
+}
+
+.mw-body-content .mw-wikiforum-list-item:first-child,
+.mw-body-content .mw-wikiforum-header-row + .mw-wikiforum-list-item {
+	border-radius: 1rem 1rem 0 0;
+}
+
+.mw-body-content .mw-wikiforum-list-item:last-child {
+	border-radius: 0 0 1rem 1rem;
+}
+
+.mw-body-content .mw-wikiforum-list-item:only-child,
+.mw-body-content .mw-wikiforum-header-row + .mw-wikiforum-list-item:last-child {
+	border-radius: 1rem;
+}
+
+.mw-body-content .mw-wikiforum-list-item + .mw-wikiforum-list-item {
+	border-top: 1px solid var( --forum-border );
+}
+
+.mw-body-content .mw-wikiforum-list-item:hover,
+.mw-body-content .mw-wikiforum-sticky {
+	background: var( --forum-row-hover );
+}
+
+.mw-body-content .mw-wikiforum-issue,
+.mw-body-content .mw-wikiforum-thread {
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.mw-body-content .mw-wikiforum-descr,
+.mw-body-content .mw-wikiforum-frame span.small {
+	color: var( --forum-muted );
+	font-family: inherit;
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+
+.mw-body-content .mw-wikiforum-headerrow {
+	font-size: 0.9rem;
+}
+
+.mw-body-content .mw-wikiforum-headerrow .mw-wikiforum-rightside a,
+.mw-body-content .mw-wikiforum-page {
+	display: inline-block;
+	padding: 0.4rem 0.7rem;
+	border: 1px solid var( --forum-border );
+	border-radius: 0.55rem;
+	background: var( --forum-surface );
+	color: var( --forum-text );
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.mw-body-content .mw-wikiforum-headerrow .mw-wikiforum-rightside a:hover,
+.mw-body-content a.mw-wikiforum-page:hover {
+	border-color: var( --forum-accent );
+	color: var( --forum-accent );
+}
+
+.mw-body-content .mw-wikiforum-current-page {
+	border-color: var( --forum-accent );
+	color: var( --forum-accent );
+}
+
+.mw-body-content .mw-wikiforum-searchbox {
+	border: 1px solid var( --forum-border );
+	border-radius: 0.7rem;
+	background: var( --forum-row );
+}
+
+.mw-body-content .mw-wikiforum-searchbox:focus-within {
+	border-color: var( --forum-accent );
+	box-shadow: 0 0 0 2px var( --forum-row-hover );
+}
+
+.mw-body-content #mw-wikiforum-searchbox-text {
+	color: var( --forum-text );
+	font: inherit;
+}
+
+.mw-body-content #mw-wikiforum-searchbox-text:focus {
+	outline: 0;
+}
+
+.mw-body-content .mw-wikiforum-empty {
+	color: var( --forum-muted );
+}
+
+.mw-body-content .mw-wikiforum-thread-top {
+	border-bottom: 1px solid var( --forum-border );
+	background: var( --forum-surface );
+	color: var( --forum-muted );
+}
+
+.mw-body-content .mw-wikiforum-thread-main,
+.mw-body-content .mw-wikiforum-thread-sub {
+	background: var( --forum-row );
+	color: var( --forum-text );
+	line-height: 1.65;
+}
+
+.mw-body-content .mw-wikiforum-thread-sub {
+	border-top: 1px solid var( --forum-border );
+}
+
+.mw-body-content .mw-wikiforum-posted {
+	border-top: 1px solid var( --forum-border );
+	color: var( --forum-muted );
+	font-family: inherit;
+}
+
+.mw-body-content .mw-wikiforum-posted .mw-wikiforum-rightside a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2rem;
+	min-height: 2rem;
+	border-radius: 0.45rem;
+}
+
+.mw-body-content .mw-wikiforum-posted .mw-wikiforum-rightside a:hover {
+	background: var( --forum-row-hover );
+}
+
+.mw-body-content .wikiforum-avatar-image img {
+	max-width: 4rem;
+	max-height: 4rem;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.mw-body-content .mw-wikiforum-bq {
+	box-sizing: border-box;
+	border-left: 3px solid var( --forum-accent );
+	border-radius: 0 0.6rem 0.6rem 0;
+	background: var( --forum-surface );
+	color: var( --forum-text );
+}
+
+.mw-body-content .mw-wikiforum-bq-posted {
+	color: var( --forum-muted );
+}
+
+.mw-body-content .mw-wikiforum-bq-marks {
+	color: var( --forum-accent );
+}
+
+.mw-body-content .mw-wikiforum-edit-reply input:not( [type='hidden'] ),
+.mw-body-content .mw-wikiforum-edit-reply textarea {
+	padding: 0.65rem 0.75rem;
+	border: 1px solid var( --forum-border );
+	border-radius: 0.55rem;
+	background: var( --forum-row );
+	color: var( --forum-text );
+	font: inherit;
+}
+
+.mw-body-content .mw-wikiforum-edit-reply textarea:focus,
+.mw-body-content .mw-wikiforum-edit-reply input:focus {
+	border-color: var( --forum-accent );
+}
+
+.mw-body-content .mw-wikiforum-replybuttons button {
+	margin: 0 0.5rem 0.5rem 0;
+	padding: 0.55rem 0.9rem;
+	border: 1px solid var( --forum-accent );
+	border-radius: 0.55rem;
+	background: var( --forum-row );
+	color: var( --forum-accent );
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.mw-body-content .mw-wikiforum-replybuttons button + button {
+	border-color: var( --forum-border );
+	color: var( --forum-text );
+}
+
+.mw-body-content .mw-wikiforum-error-msg {
+	padding: 1rem 1.25rem;
+	border-left: 3px solid var( --accent-danger, #d33 );
+}
+
+.mw-body-content .mw-wikiforum-list-item .mw-wikiforum-value-label {
+	color: var( --forum-muted );
 }
