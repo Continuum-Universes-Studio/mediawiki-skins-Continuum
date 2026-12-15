@@ -12,6 +12,21 @@ See [skin.json](skin.json).
 
 Also see [configuration.md](doc/configuration/configuration.md)
 
+Design
+------
+
+Imperial Night is the default reader theme. Its palette lives in
+`resources/skins.continuum.styles/themes/theme-imperial-night.less`; the
+theme-specific layout and homepage polish lives in
+`resources/skins.continuum.styles/themes/imperial-night-editorial.less`.
+The latter is imported after shared components in `skin.less`, so changes to
+the default theme do not override the other world themes.
+
+When reviewing a design change, check the main page, an ordinary article with
+an infobox and table of contents, the search field, and the edit interface at
+desktop and phone widths. The main page's wording and section order are wiki
+content, edited on the wiki rather than in this repository.
+
 Development
 -----------
 
