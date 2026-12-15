@@ -2,14 +2,14 @@
 
 .gallery {
     background-color: @bg-alt;
-    color: var(--color-white);
-    border: 1px solid @accent-alt;
-    border-radius: 12px;
-    padding: 24px !important;
+    color: @text-base;
+    border: 1px solid var(--cu-component-line);
+    border-radius: 14px;
+    padding: clamp(0.75rem, 2vw, 1.25rem) !important;
 
     .gallery-item {
         margin-bottom: 16px;
-        border-bottom: 1px solid @accent-primary;
+        border-bottom: 1px solid var(--cu-component-line);
 
         &:last-child {
             border-bottom: none;
@@ -26,12 +26,32 @@
     }
     li.gallerybox div.thumb {
     background-color: @bg-panel;
-    border: 1px solid @accent-primary;
-    border-radius: 8px;
+    border: 1px solid var(--cu-component-line);
+    border-radius: 10px;
     }
 
 }
 
 li.gallerybox div.thumb img {
     border-radius: 6px;
+}
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .cu-gallery-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--cu-component-line);
+	border-radius: 14px;
+	box-shadow: none;
+}
+
+body.skin-continuum .cu-gallery-card:hover {
+	background: var(--bg-interactive);
+	border-color: var(--cu-component-line-strong);
+	transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.skin-continuum .cu-gallery-card {
+		transition: none;
+	}
 }

@@ -6,9 +6,10 @@
 }
 
 .continuum-main-menu {
-	border: 2px solid @accent-primary;
-	border-radius: 8px;
+	border: 1px solid var(--cu-component-line-strong);
+	border-radius: 14px;
 	background: @bg-main;
+	box-shadow: var(--cu-component-shadow);
 
 	// Hide #p-navigation label
 	#p-navigation .continuum-menu-heading {
@@ -20,7 +21,7 @@
 		list-style: none;
 		margin: 0;
 		padding: 3px;
-	    border: 1px solid @accent-hover;
+	    border: 0;
 	}
 	.continuum-main-menu-action-lang-alert .continuum-main-menu-action-content {
 		.mixin-continuum-dropdown-menu-item();

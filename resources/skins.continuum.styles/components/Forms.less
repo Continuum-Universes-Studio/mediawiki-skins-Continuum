@@ -3,9 +3,9 @@
 
 textarea {
     background-color: @bg-panel;
-    color: @color-white;
-    border: 1px solid @accent-alt;
-    border-radius: 8px;
+    color: @text-base;
+    border: 1px solid var(--cu-component-line-strong);
+    border-radius: 10px;
     padding: 12px;
     font-family: @font-monospace;
     font-size: @font-size-medium;
@@ -19,7 +19,6 @@ select,
 textarea {
 	font-family: @font-monospace;
 	font-size: @font-size-medium;
-	background-color: @bg-light !important;
 }
 /* your normal styles (kept) */
 input.mw-userlogin-username,
@@ -75,12 +74,12 @@ input:-moz-autofill {
 }
 #searchform {
 	background-color: @bg-panel;
-	border: 1px solid @accent-alt;
-	border-radius: 8px;
+	border: 1px solid var(--cu-component-line-strong);
+	border-radius: 10px;
 	.cdx-button {
 		background-color: @bg-button !important;
-		color: @color-white !important;
-		border: 1px solid @accent-alt !important;
+		color: @text-base !important;
+		border: 1px solid var(--cu-component-line-strong) !important;
 		border-radius: 8px !important;
 	}
 }
@@ -129,8 +128,7 @@ input[type="checkbox"] {
 	}
 }
 label {
-	background-color: @accent-alt !important;
-	background: @accent-alt !important;
+	color: @text-base;
 }
 label[for="mw-input-wpTermsOfService"] a.external {
 	color: @bg-alt !important;
@@ -189,7 +187,7 @@ input[type="checkbox"]:checked {
 }
 input[type="file"] {
 	background-color: @accent-primary;
-	color: @color-white;
+	color: var(--bg-main);
 	border: 1px solid @accent-alt;
 	border-radius: 8px;
 	padding: 12px;
@@ -199,7 +197,7 @@ input[type="file"] {
 input[type="submit"],
 input[type="button"] {
 	background-color: @bg-panel;
-	color: @color-white;
+	color: @text-base;
 	border: 1px solid @accent-alt;
 	border-radius: 8px;
 	padding: 12px 24px;
@@ -209,7 +207,7 @@ input[type="button"] {
 }
 form .upload {
 	background-color: @bg-alt;
-	color: @color-white;
+	color: @text-base;
 	border: 1px solid @accent-alt;
 	border-radius: 8px;
 	padding: 12px;
@@ -223,7 +221,7 @@ form .upload {
 }
 select {
     background-color: @bg-alt;
-    color: @color-white;
+    color: @text-base;
     border: 1px solid @accent-alt;
     border-radius: 8px;
     padding: 12px;
@@ -238,21 +236,21 @@ select {
 
 		&[aria-pressed="true"] {
 			background-color: @bg-panel;
-			color: #fff;
+			color: @text-base;
 			border-color: @accent-alt;
 		}
 	}
 }
 .oo-ui-labelElement-label
 {
-	color: @color-white;
+	color: @text-base;
 	font-family: @font-monospace;
 	font-size: @font-size-medium;
 	background-color: transparent !important;
 }
 .site-button {
 	background-color: @bg-panel;
-	color: @color-white;
+	color: @text-base;
 	border: 1px solid @accent-alt;
 	border-radius: 8px;
 	padding: 12px 24px;
@@ -276,7 +274,7 @@ select {
 }
 .create-poll-top {
 	background-color: @bg-alt;
-	color: @color-white;
+	color: @text-base;
 	border: 1px solid @accent-alt;
 	border-radius: 8px;
 	padding: 12px;

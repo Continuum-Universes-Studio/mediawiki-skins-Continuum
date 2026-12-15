@@ -58,7 +58,7 @@
 	margin: 0 0 0.75rem;
 	font-size: 1.85rem;
 	line-height: 1.15;
-	font-family: "Continuumorphous";
+	font-family: var(--font-heading);
 }
 
 .daily-article-card__title-link {
@@ -259,5 +259,54 @@ a.daily-article-card__button:visited {
 
 	.weekly-article-carousel__controls {
 		gap: 0.65rem;
+	}
+}
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .daily-article-card,
+body.skin-continuum .weekly-article-carousel .daily-article-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--cu-component-line);
+	border-radius: 18px;
+	box-shadow: var(--cu-component-shadow);
+	gap: 0;
+}
+
+body.skin-continuum .daily-article-card__body {
+	box-sizing: border-box;
+	height: auto;
+	min-height: 16rem;
+	padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+body.skin-continuum .daily-article-card__eyebrow {
+	color: var(--accent-primary);
+}
+
+body.skin-continuum .daily-article-card__title {
+	color: var(--text-base);
+	font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+body.skin-continuum .daily-article-card__button {
+	background: var(--accent-primary) !important;
+	border-radius: 10px;
+	color: var(--bg-main) !important;
+	min-height: 44px;
+	padding: 0.65rem 1rem;
+}
+
+body.skin-continuum .daily-article-card__button:hover {
+	background: var(--accent-hover) !important;
+}
+
+@media (max-width: 700px) {
+	body.skin-continuum .daily-article-card__body {
+		min-height: 0;
+	}
+
+	body.skin-continuum .daily-article-card__image-link {
+		aspect-ratio: 16 / 9;
+		min-height: 0;
 	}
 }

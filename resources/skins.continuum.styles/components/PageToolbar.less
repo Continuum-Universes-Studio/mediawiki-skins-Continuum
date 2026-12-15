@@ -49,3 +49,20 @@
 		.mixin-continuum-dropdown-content-flip();
 	}
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .continuum-page-toolbar-container .continuum-dropdown-label {
+	background: transparent !important;
+	border-color: transparent !important;
+	color: var(--text-subtle);
+}
+
+body.skin-continuum .continuum-page-toolbar-container .continuum-dropdown-label:hover {
+	background: var(--bg-interactive) !important;
+	color: var(--text-base);
+}
+
+body.skin-continuum .continuum-page-toolbar-container {
+	background-color: transparent;
+	box-shadow: 0 1px var(--cu-component-line);
+}
