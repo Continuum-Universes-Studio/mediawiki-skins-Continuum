@@ -6,6 +6,7 @@ use MediaWiki\Html\Html;
 use MediaWiki\Languages\LanguageConverterFactory;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\Title\Title;
 use ContinuumUniverses\Skins\Continuum\Components\ContinuumComponentAppearance;
 use ContinuumUniverses\Skins\Continuum\Components\ContinuumComponentButton;
 use ContinuumUniverses\Skins\Continuum\Components\ContinuumComponentDropdown;
@@ -564,23 +565,25 @@ class SkinContinuum extends SkinMustache {
 		}
 		// Pull the site message, parse wikitext → HTML, and expose it
 		$data['html-site-footer'] = $this->msg( 'footer' )->parse();
+		$mainPageTitle = Title::newFromTextThrow( 'Main Page' );
+		$wikiForumTitle = Title::newFromTextThrow( 'Special:WikiForum' );
 		return array_merge( $parentData, [
 			'data-primary-navigation' => [
 				[
 					'label' => $this->msg( 'continuum-primary-navigation-explore' )->text(),
-					'href' => $this->getTitleFor( 'Main Page' )->getLocalURL() . '#Read_something_now',
+					'href' => $mainPageTitle->getLocalURL() . '#Read_something_now',
 				],
 				[
 					'label' => $this->msg( 'continuum-primary-navigation-universes' )->text(),
-					'href' => $this->getTitleFor( 'Main Page' )->getLocalURL() . '#Explore_by_universe',
+					'href' => $mainPageTitle->getLocalURL() . '#Explore_by_universe',
 				],
 				[
 					'label' => $this->msg( 'continuum-primary-navigation-topics' )->text(),
-					'href' => $this->getTitleFor( 'Main Page' )->getLocalURL() . '#Important_topics',
+					'href' => $mainPageTitle->getLocalURL() . '#Important_topics',
 				],
 				[
 					'label' => $this->msg( 'continuum-primary-navigation-forum' )->text(),
-					'href' => $this->getTitleFor( 'Special:WikiForum' )->getLocalURL(),
+					'href' => $wikiForumTitle->getLocalURL(),
 					'is-primary' => true,
 				],
 			],
