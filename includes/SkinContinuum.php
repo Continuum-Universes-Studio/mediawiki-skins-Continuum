@@ -565,6 +565,25 @@ class SkinContinuum extends SkinMustache {
 		// Pull the site message, parse wikitext → HTML, and expose it
 		$data['html-site-footer'] = $this->msg( 'footer' )->parse();
 		return array_merge( $parentData, [
+			'data-primary-navigation' => [
+				[
+					'label' => $this->msg( 'continuum-primary-navigation-explore' )->text(),
+					'href' => $this->getTitleFor( 'Main Page' )->getLocalURL() . '#Read_something_now',
+				],
+				[
+					'label' => $this->msg( 'continuum-primary-navigation-universes' )->text(),
+					'href' => $this->getTitleFor( 'Main Page' )->getLocalURL() . '#Explore_by_universe',
+				],
+				[
+					'label' => $this->msg( 'continuum-primary-navigation-topics' )->text(),
+					'href' => $this->getTitleFor( 'Main Page' )->getLocalURL() . '#Important_topics',
+				],
+				[
+					'label' => $this->msg( 'continuum-primary-navigation-forum' )->text(),
+					'href' => $this->getTitleFor( 'Special:WikiForum' )->getLocalURL(),
+					'is-primary' => true,
+				],
+			],
 			'is-language-in-content' => $this->isLanguagesInContent(),
 			'has-buttons-in-content-top' => $this->isLanguagesInContentAt( 'top' ) || $hasAddTopicButton,
 			'is-language-in-content-bottom' => $this->isLanguagesInContentAt( 'bottom' ),
