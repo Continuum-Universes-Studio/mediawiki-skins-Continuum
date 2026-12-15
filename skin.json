@@ -515,7 +515,7 @@
 	"config": {
 		"ContinuumWrapTablesTemporary": {
 			"value": false,
-			"description": "@var bool temporary config variable for controlling role out of tables. When enabled certain tables will be wrapped with a div"
+			"description": "@var bool deprecated compatibility setting; data tables now get a scroll wrapper by default"
 		},
 		"ContinuumNightMode": {
 			"value": {

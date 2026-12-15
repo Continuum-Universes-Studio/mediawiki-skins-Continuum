@@ -1,27 +1,81 @@
 @import "../variables.less";
-.wikitable {
-    background-color: @bg-interactive;
-    color: @text-base;
-    margin: 1em 0;
-    border: 1px solid @accent-alt;
+
+// Keep the table element as a table so headers and columns stay aligned.
+// The wrapper scrolls when a table needs more space than the article column.
+body.skin-continuum .cu-table-scroll {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+	margin: 1rem 0;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	border: 1px solid var(--cu-component-line-strong);
+	border-radius: 14px;
+	background: var(--bg-alt);
+	box-shadow: var(--cu-component-shadow);
 }
 
-// On small screens, let wide tables scroll horizontally inside their own
-// container instead of forcing the whole page to scroll.
-@media ( max-width: @max-width-breakpoint-tablet ) {
-    .wikitable,
-    table.mw-datatable,
-    .mw-json {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        max-width: 100%;
-    }
+body.skin-continuum .mw-body-content table.wikitable,
+body.skin-continuum .mw-body-content table.mw-datatable {
+	width: max-content;
+	min-width: 100%;
+	max-width: none;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--bg-alt);
+	color: var(--text-base);
 }
-.wikitable > tr > th, .wikitable > * > tr > th {
-    background-color: @bg-main;
-    color: @text-subtle;
-    text-align: center;
+
+body.skin-continuum .mw-body-content table.wikitable th,
+body.skin-continuum .mw-body-content table.wikitable td,
+body.skin-continuum .mw-body-content table.mw-datatable th,
+body.skin-continuum .mw-body-content table.mw-datatable td {
+	box-sizing: border-box;
+	padding: 0.65rem 0.85rem;
+	border: 0;
+	border-block-end: 1px solid var(--cu-component-line);
+	border-inline-end: 1px solid var(--cu-component-line);
+	background: transparent;
+	color: inherit;
+	vertical-align: top;
+}
+
+body.skin-continuum .mw-body-content table.wikitable tr > :last-child,
+body.skin-continuum .mw-body-content table.mw-datatable tr > :last-child {
+	border-inline-end: 0;
+}
+
+body.skin-continuum .mw-body-content table.wikitable tr:last-child > *,
+body.skin-continuum .mw-body-content table.mw-datatable tr:last-child > * {
+	border-block-end: 0;
+}
+
+body.skin-continuum .mw-body-content table.wikitable th,
+body.skin-continuum .mw-body-content table.mw-datatable th {
+	background: var(--bg-interactive);
+	color: var(--accent-primary);
+	font-size: 0.85em;
+	font-weight: 700;
+	letter-spacing: 0.035em;
+	text-align: start;
+}
+
+body.skin-continuum .mw-body-content table.wikitable tbody tr:nth-child( even ) > td,
+body.skin-continuum .mw-body-content table.mw-datatable tbody tr:nth-child( even ) > td {
+	background: color-mix( in srgb, var(--accent-primary) 3%, var(--bg-alt) );
+}
+
+body.skin-continuum .mw-body-content table.wikitable tbody tr:hover > td,
+body.skin-continuum .mw-body-content table.mw-datatable tbody tr:hover > td {
+	background: var(--cu-component-hover);
+}
+
+body.skin-continuum .mw-body-content table.wikitable th a:focus-visible,
+body.skin-continuum .mw-body-content table.mw-datatable th a:focus-visible {
+	outline: 2px solid var(--cu-component-focus);
+	outline-offset: 3px;
 }
 
 .ext-replacetext-searchoptions {
@@ -31,46 +85,6 @@
     margin: -1px 0 0;
     border: 1px solid @accent-alt;
     border-radius: 0 0 2px 2px;
-}
-table.mw-datatable  {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 1em;
-    border: 1px solid @accent-alt;
-    border-radius: 8px;
-    background-color: @bg-interactive;
-    color: @text-base;
-    border-collapse: collapse;
-    tbody {
-        tr {
-            border-bottom: 1px solid @accent-alt;
-            &:last-child {
-                border-bottom: none;
-            }
-            th, td {
-                padding: 0.5em 0.75em;
-                vertical-align: top;
-                border: 1px solid @accent-alt;
-            }
-            th {
-                background-color: @bg-panel;
-                color: @text-subtle;
-                text-align: left;
-            }
-            td {
-                background-color: @bg-interactive !important;
-            }
-        }
-    }
-    thead {
-        tr {
-            th {
-                background-color: @bg-main !important;
-                color: @text-subtle;
-                text-align: center;
-            }
-        }
-    }
 }
 .mw-htmlform-ooui .mw-htmlform-matrix tbody tr:nth-child(even) td {
     background-color: @bg-light !important;
@@ -91,41 +105,4 @@ table.mw-datatable  {
     background-color: @bg-panel;
     font-family: monospace, monospace;
     white-space: pre-wrap;
-}
-
-/* Shared component polish: geometry and states use theme palette variables. */
-body.skin-continuum .mw-parser-output .wikitable,
-body.skin-continuum .mw-parser-output table.mw-datatable {
-	background: var(--bg-alt);
-	border: 1px solid var(--cu-component-line-strong);
-	border-radius: 12px;
-	border-collapse: separate;
-	border-spacing: 0;
-	color: var(--text-base);
-	overflow: hidden;
-}
-
-body.skin-continuum .mw-parser-output .wikitable th,
-body.skin-continuum .mw-parser-output .wikitable td,
-body.skin-continuum .mw-parser-output table.mw-datatable th,
-body.skin-continuum .mw-parser-output table.mw-datatable td {
-	border: 0;
-	border-bottom: 1px solid var(--cu-component-line);
-	border-inline-end: 1px solid var(--cu-component-line);
-	padding: 0.65rem 0.85rem;
-}
-
-body.skin-continuum .mw-parser-output .wikitable th,
-body.skin-continuum .mw-parser-output table.mw-datatable th {
-	background: var(--bg-interactive) !important;
-	color: var(--accent-primary);
-}
-
-body.skin-continuum .mw-parser-output table.mw-datatable td {
-	background: transparent !important;
-}
-
-body.skin-continuum .mw-parser-output .wikitable tr:hover td,
-body.skin-continuum .mw-parser-output table.mw-datatable tr:hover td {
-	background: color-mix(in srgb, var(--accent-primary) 6%, transparent) !important;
 }
