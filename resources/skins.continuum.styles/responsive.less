@@ -195,24 +195,15 @@
 }
 
 /* =========================================================
- * 6. Tables — scroll horizontally instead of breaking layout
+ * 6. Tables
  * ========================================================= */
 @media ( max-width: @max-width-breakpoint-tablet ) {
-	// Wrap wide tables in a horizontally scrollable container so they never
-	// force the whole page to scroll horizontally. We use display:block on
-	// the table itself only when it would overflow.
-	.mw-body-content,
-	.mw-parser-output {
-		table.wikitable,
-		table.mw-datatable,
-		.mw-json {
-			display: block;
-			max-width: 100%;
-			overflow-x: auto;
-			-webkit-overflow-scrolling: touch;
-			// Keep the table visually intact.
-			border-collapse: collapse;
-		}
+	// The shared wrapper scrolls data tables without changing table display.
+	.mw-body-content .mw-json {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
 	}
 }
 

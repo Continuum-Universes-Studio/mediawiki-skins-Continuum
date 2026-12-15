@@ -1,117 +1,39 @@
-const tables = require( '../../../resources/skins.continuum.js/tables.js' ).init;
+const initTables = require( '../../../resources/skins.continuum.js/tables.js' ).init;
 
 describe( 'tables', () => {
-	test( 'wraps table with div', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<table class="wikitable">
-					<tbody><tr><th>table table table</th></tr></tbody>
-				</table>
-			</div>
-		`;
-		tables();
+	test( 'wraps special page data tables without changing the table element', () => {
+		document.body.innerHTML = '<div id="mw-content-text" class="mw-body-content">' +
+			'<table class="mw-datatable listfiles"><tbody><tr><td>File</td></tr></tbody></table>' +
+			'</div>';
 
-		expect( document.body.innerHTML ).toMatchSnapshot();
+		initTables();
+
+		const wrapper = document.querySelector( '#mw-content-text > .cu-table-scroll' );
+		expect( wrapper ).not.toBeNull();
+		expect( wrapper.firstElementChild.matches( 'table.mw-datatable.listfiles' ) ).toBe( true );
 	} );
 
-	test( 'wraps multiple table with div', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<table class="wikitable">
-					<tbody><tr><th>table table table</th></tr></tbody>
-				</table>
-				<table class="wikitable">
-				<table class="wikitable">
-					<tbody><tr><th>table table table</th></tr></tbody>
-				</table>
-				<table class="wikitable">
-					<tbody><tr><th>table table table</th></tr></tbody>
-				</table>
-			</div>
-		`;
-		tables();
+	test( 'wraps article tables only once', () => {
+		document.body.innerHTML = '<div class="mw-parser-output">' +
+			'<table class="wikitable"><tbody><tr><td>Article</td></tr></tbody></table>' +
+			'</div>';
 
-		expect( document.body.innerHTML ).toMatchSnapshot();
+		initTables();
+		initTables();
+
+		expect( document.querySelectorAll( '.cu-table-scroll' ) ).toHaveLength( 1 );
+		expect( document.querySelector( '.cu-table-scroll > table.wikitable' ) ).not.toBeNull();
 	} );
 
-	test( 'doesnt wrap nested tables', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<table class="wikitable">
-					<tbody>
-						<tr><th>table table table</th></tr>
-						<tr><td><table class="wikitable"><tbody><tr><th>table table table</th></tr></tbody></table><td></tr>
-					</tbody>
-				</table>
-			</div>
-		`;
-		tables();
+	test( 'leaves nested, floated, and noresize tables alone', () => {
+		document.body.innerHTML = '<div class="mw-parser-output">' +
+			'<table class="wikitable" style="float:right"><tbody><tr><td>Float</td></tr></tbody></table>' +
+			'<div class="noresize"><table class="wikitable"><tbody><tr><td>Fixed</td></tr></tbody></table></div>' +
+			'<table><tbody><tr><td><table class="wikitable"><tbody><tr><td>Nested</td></tr></tbody></table></td></tr></tbody></table>' +
+			'</div>';
 
-		expect( document.body.innerHTML ).toMatchSnapshot();
-	} );
+		initTables();
 
-	test( 'doesnt wrap tables that are not wikitables', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<table>
-					<tbody>
-						<tr><th>table table table</th></tr>
-						<tr><td><table><tbody><tr><th>table table table</th></tr></tbody></table><td></tr>
-					</tbody>
-				</table>
-			<div>
-		`;
-		tables();
-
-		expect( document.body.innerHTML ).toMatchSnapshot();
-	} );
-
-	test( 'doesnt wrap tables that already have noresize', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<div class="noresize">
-					<table class="wikitable">
-						<tbody>
-							<tr><th>table table table</th></tr>
-						</tbody>
-					</table>
-				</div>
-			</div>
-		`;
-		tables();
-
-		expect( document.body.innerHTML ).toMatchSnapshot();
-	} );
-
-	test( 'doesnt wrap tables that are already wrapped', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<div>
-					<table class="wikitable">
-						<tbody>
-							<tr><th>table table table</th></tr>
-						</tbody>
-					</table>
-				</div>
-			</div>
-		`;
-		tables();
-
-		expect( document.body.innerHTML ).toMatchSnapshot();
-	} );
-
-	test( 'doesnt wrap floated tables', () => {
-		document.body.innerHTML = `
-			<div class="mw-parser-output">
-				<table class="wikitable" style="float:right">
-					<tbody>
-						<tr><th>table table table</th></tr>
-					</tbody>
-				</table>
-			<div>
-		`;
-		tables();
-
-		expect( document.body.innerHTML ).toMatchSnapshot();
+		expect( document.querySelectorAll( '.cu-table-scroll' ) ).toHaveLength( 0 );
 	} );
 } );

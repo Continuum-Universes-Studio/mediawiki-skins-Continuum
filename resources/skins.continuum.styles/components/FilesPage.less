@@ -6,10 +6,11 @@
 .filehistory {
     width: 100%;
 }
-table.wikitable.filehistory {
+body.skin-continuum .mw-body-content table.wikitable.filehistory {
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 100%;
+	min-width: 0;
 	table-layout: auto;
 }
 
@@ -18,4 +19,35 @@ table.wikitable.filehistory td {
 	min-width: 0;
 	white-space: normal;
 	overflow-wrap: anywhere;
+}
+
+// Special:ListFiles has six columns and MediaWiki supplies 180px thumbnails.
+// Keep the columns readable while the shared table wrapper handles overflow.
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles {
+	width: 100%;
+	min-width: 760px;
+	table-layout: fixed;
+}
+
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th,
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles td {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th:nth-child( 1 ) { width: 18%; }
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th:nth-child( 2 ) { width: 27%; }
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th:nth-child( 3 ) { width: 15%; }
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th:nth-child( 4 ) { width: 9%; }
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th:nth-child( 5 ) { width: 22%; }
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles th:nth-child( 6 ) { width: 9%; }
+
+body.skin-continuum .mw-body-content table.mw-datatable.listfiles td:nth-child( 3 ) img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 96px;
+	max-height: 112px;
+	border-radius: 8px;
+	object-fit: contain;
 }

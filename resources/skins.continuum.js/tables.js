@@ -1,41 +1,28 @@
-const config = require( './config.json' );
 const init = () => {
-	if ( !config.ContinuumWrapTablesTemporary ) {
-		return;
-	}
-	const tables = document.querySelectorAll( '.mw-parser-output > table.wikitable' );
-	let numberBigTables = 0;
+	const tables = document.querySelectorAll(
+		'.mw-parser-output > table.wikitable, ' +
+		'.mw-parser-output > table.mw-datatable, ' +
+		'.mw-body-content > table.wikitable, ' +
+		'.mw-body-content > table.mw-datatable'
+	);
+
 	Array.from( tables ).forEach( ( table ) => {
-		const styles = window.getComputedStyle( table );
-		const isFloat = styles.getPropertyValue( 'float' ) === 'right' || styles.getPropertyValue( 'float' ) === 'left';
-
-		// Don't wrap tables within tables
 		const parent = table.parentElement;
-		if (
-			parent &&
-			!parent.matches( '.noresize' ) &&
-			!parent.closest( 'table' ) &&
-			!isFloat
-		) {
-			const tableRect = table.getBoundingClientRect();
-			const tableWidth = tableRect && tableRect.width;
-			const wrapper = document.createElement( 'div' );
-			wrapper.classList.add( 'noresize' );
-			parent.insertBefore( wrapper, table );
-			wrapper.appendChild( table );
+		const styles = window.getComputedStyle( table );
+		const isFloat = styles.getPropertyValue( 'float' ) === 'right' ||
+			styles.getPropertyValue( 'float' ) === 'left';
 
-			if ( tableWidth > 948 ) {
-				numberBigTables++;
-			}
+		// Keep nested and floated tables in their existing layout.
+		if ( !parent || parent.matches( '.noresize, .cu-table-scroll' ) ||
+			parent.closest( 'table' ) || isFloat ) {
+			return;
 		}
+
+		const wrapper = document.createElement( 'div' );
+		wrapper.classList.add( 'cu-table-scroll' );
+		parent.insertBefore( wrapper, table );
+		wrapper.appendChild( table );
 	} );
-	if ( numberBigTables > 0 ) {
-		// @ts-ignore
-		mw.errorLogger.logError(
-			new Error( `T374493: ${ numberBigTables } tables wrapped` ),
-			'error.web-team'
-		);
-	}
 };
 
 module.exports = {
