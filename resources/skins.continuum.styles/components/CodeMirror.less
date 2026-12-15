@@ -51,3 +51,42 @@
     color: @accent-hover !important;
     border-right: 1px solid @accent-primary !important;
 }
+
+/* CodeMirror 6 uses different classes from the legacy CodeMirror editor above. */
+body.skin-continuum .cm-editor {
+    background: var(--code-bg, var(--bg-panel));
+    color: var(--code-identifier, var(--text-base));
+    border: 1px solid var(--cu-component-line-strong);
+    font-family: @font-monospace;
+}
+
+body.skin-continuum .cm-editor .cm-gutters {
+    background: var(--code-bg, var(--bg-panel));
+    color: var(--text-subtle);
+    border-right: 1px solid var(--cu-component-line-strong);
+}
+
+body.skin-continuum .cm-editor .cm-activeLineGutter {
+    background: var(--code-bg-highlight, var(--bg-light));
+    color: var(--text-base);
+}
+
+/* The completion menu otherwise keeps CodeMirror's white surface while
+   inheriting the skin's light text, making most suggestions unreadable. */
+body.skin-continuum .cm-editor .cm-tooltip {
+    background: var(--bg-panel) !important;
+    color: var(--text-base) !important;
+    border: 1px solid var(--cu-component-line-strong) !important;
+    box-shadow: 0 12px 28px var(--shadow, rgba(0, 0, 0, 0.2));
+}
+
+body.skin-continuum .cm-editor .cm-tooltip-autocomplete > ul > li {
+    color: var(--text-base) !important;
+}
+
+body.skin-continuum .cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected],
+body.skin-continuum .cm-editor .cm-tooltip-autocomplete > ul > li:hover {
+    background: var(--bg-light) !important;
+    color: var(--text-base) !important;
+    box-shadow: inset 3px 0 var(--accent-primary);
+}
