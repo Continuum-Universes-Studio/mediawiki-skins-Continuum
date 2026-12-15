@@ -111,3 +111,17 @@
 		background: @accent-secondary;
 	}
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .continuum-menu-tabs .mw-list-item {
+	background: transparent;
+	border-radius: 0;
+}
+
+body.skin-continuum .continuum-menu-tabs .mw-list-item.selected a {
+	background: transparent;
+	background-color: transparent;
+	border-bottom: 2px solid var(--accent-primary);
+	border-radius: 0;
+	color: var(--text-base);
+}

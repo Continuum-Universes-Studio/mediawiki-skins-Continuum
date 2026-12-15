@@ -136,12 +136,26 @@
 }
 .toc {
     border-radius: 12px;
-    border: 2px solid @accent-primary;
+    border: 1px solid var(--cu-component-line);
     background-color: @bg-alt;
     padding: 16px;
-    color: var(--color-white);
-    box-shadow: 0 2px 4px @shadow-color;
+    color: @text-base;
+    box-shadow: var(--cu-component-shadow);
 }
 .tocnumber {
     color: @text-subtle;
+}
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .continuum-toc,
+body.skin-continuum .toc {
+	background: var(--bg-panel);
+	border: 1px solid var(--cu-component-line);
+	border-radius: 14px;
+	box-shadow: none;
+}
+
+body.skin-continuum .continuum-toc .continuum-toc-list {
+	background: transparent;
+	border: 0;
 }

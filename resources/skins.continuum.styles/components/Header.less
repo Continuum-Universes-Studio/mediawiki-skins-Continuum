@@ -107,3 +107,29 @@
 		color: @color-white !important;
 	}
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .continuum-header-container .mw-header,
+body.skin-continuum .continuum-header-container .continuum-sticky-header {
+	background: var(--bg-panel);
+	border-bottom: 1px solid var(--cu-component-line);
+	box-shadow: var(--cu-component-shadow);
+	color: var(--text-base);
+}
+
+body.skin-continuum .continuum-header .cdx-button,
+body.skin-continuum .continuum-header .continuum-dropdown-label,
+body.skin-continuum .continuum-sticky-header .cdx-button,
+body.skin-continuum .continuum-sticky-header .continuum-dropdown-label {
+	background: transparent !important;
+	border-color: transparent !important;
+	border-radius: 10px;
+	color: var(--text-base) !important;
+}
+
+body.skin-continuum .continuum-header .cdx-button:hover,
+body.skin-continuum .continuum-header .continuum-dropdown-label:hover,
+body.skin-continuum .continuum-sticky-header .cdx-button:hover,
+body.skin-continuum .continuum-sticky-header .continuum-dropdown-label:hover {
+	background: var(--bg-interactive) !important;
+}

@@ -18,3 +18,17 @@
 		margin-left: -@size-search-expand;
 	}
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .continuum-header .continuum-search-box,
+body.skin-continuum .continuum-sticky-header .continuum-search-box {
+	border-radius: 12px;
+}
+
+body.skin-continuum .continuum-header input[type='search'],
+body.skin-continuum .continuum-sticky-header input[type='search'] {
+	background: var(--bg-alt) !important;
+	border: 1px solid var(--cu-component-line-strong) !important;
+	border-radius: 10px;
+	color: var(--text-base) !important;
+}

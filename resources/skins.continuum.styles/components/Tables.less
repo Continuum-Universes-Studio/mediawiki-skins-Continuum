@@ -92,3 +92,40 @@ table.mw-datatable  {
     font-family: monospace, monospace;
     white-space: pre-wrap;
 }
+
+/* Shared component polish: geometry and states use theme palette variables. */
+body.skin-continuum .mw-parser-output .wikitable,
+body.skin-continuum .mw-parser-output table.mw-datatable {
+	background: var(--bg-alt);
+	border: 1px solid var(--cu-component-line-strong);
+	border-radius: 12px;
+	border-collapse: separate;
+	border-spacing: 0;
+	color: var(--text-base);
+	overflow: hidden;
+}
+
+body.skin-continuum .mw-parser-output .wikitable th,
+body.skin-continuum .mw-parser-output .wikitable td,
+body.skin-continuum .mw-parser-output table.mw-datatable th,
+body.skin-continuum .mw-parser-output table.mw-datatable td {
+	border: 0;
+	border-bottom: 1px solid var(--cu-component-line);
+	border-inline-end: 1px solid var(--cu-component-line);
+	padding: 0.65rem 0.85rem;
+}
+
+body.skin-continuum .mw-parser-output .wikitable th,
+body.skin-continuum .mw-parser-output table.mw-datatable th {
+	background: var(--bg-interactive) !important;
+	color: var(--accent-primary);
+}
+
+body.skin-continuum .mw-parser-output table.mw-datatable td {
+	background: transparent !important;
+}
+
+body.skin-continuum .mw-parser-output .wikitable tr:hover td,
+body.skin-continuum .mw-parser-output table.mw-datatable tr:hover td {
+	background: color-mix(in srgb, var(--accent-primary) 6%, transparent) !important;
+}

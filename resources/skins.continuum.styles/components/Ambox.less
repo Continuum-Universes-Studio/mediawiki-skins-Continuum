@@ -48,3 +48,15 @@
 .cu-ambox--protection { --ambox-accent: #8a6fb0; }  /* purple  */
 .cu-ambox--delete     { --ambox-accent: #b03a3a; }
 .cu-ambox--speedy     { --ambox-accent: #c92a2a; }  /* deep red */
+
+/* Shared component polish: geometry and states use theme palette variables. */
+body.skin-continuum .cu-ambox {
+	background: var(--bg-alt);
+	border: 1px solid var(--cu-component-line);
+	border-inline-start: 4px solid var(--ambox-accent, var(--accent-primary));
+	border-radius: 12px;
+	box-shadow: var(--cu-component-shadow);
+	gap: 0.85rem;
+	margin: 1rem 0;
+	padding: 0.85rem 1rem;
+}

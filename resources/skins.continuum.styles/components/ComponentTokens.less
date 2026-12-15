@@ -1,0 +1,10 @@
+/* Shared component materials. Themes supply the palette; components supply
+ * geometry, hierarchy, and interaction states. */
+body.skin-continuum {
+	--cu-component-line: color-mix(in srgb, var(--border, var(--accent-primary)) 30%, transparent);
+	--cu-component-line-strong: color-mix(in srgb, var(--border, var(--accent-primary)) 55%, transparent);
+	--cu-component-tint: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-panel));
+	--cu-component-hover: color-mix(in srgb, var(--accent-primary) 11%, var(--bg-panel));
+	--cu-component-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+	--cu-component-focus: var(--accent-hover, var(--accent-primary));
+}

@@ -1,9 +1,9 @@
 @import '../variables.less';
 .oo-ui-menuLayout-menu {
     border-radius: 12px;
-    border: 2px solid @accent-primary;
+    border: 1px solid var(--cu-component-line-strong);
     background-color: @bg-alt;
-    box-shadow: 0 2px 4px @shadow-color;
+    box-shadow: var(--cu-component-shadow);
 }
 /*
 .oo-ui-widget-enabled {
@@ -24,8 +24,8 @@
 */
 a .oo-ui-widget {
     background-color: @bg-alt;
-    color: var(--color-white);
-    border: 1px solid @accent-alt;
+    color: @text-base;
+    border: 1px solid var(--cu-component-line);
     border-radius: 8px;
 }
 
@@ -34,13 +34,13 @@ a .oo-ui-widget {
     
     .oo-ui-tabOptionWidget.oo-ui-optionWidget-selected {
         background-color: @accent-primary !important;
-        color: var(--color-white) !important;
+        color: var(--bg-main) !important;
         border-color: @accent-alt !important;
     }
 }
 .oo-ui-fieldsetLayout-group {
     background-color: @bg-alt;
-    border: 1px solid @accent-primary;
+    border: 1px solid var(--cu-component-line);
     border-radius: 12px;
     //padding: 16px;
     margin-bottom: 16px;
@@ -64,13 +64,13 @@ a .oo-ui-widget {
 .oo-ui-dropdownWidget {
     .oo-ui-dropdownWidget-handle {
         background-color: @bg-alt !important;
-        color: var(--color-white);
-        border: 1px solid @accent-alt;
+        color: @text-base;
+        border: 1px solid var(--cu-component-line-strong);
         border-radius: 8px;
     }
     .oo-ui-dropdownWidget-handle:hover {
         background-color: @accent-primary !important;
-        color: var(--color-white);
+        color: var(--bg-main);
         border-color: @accent-alt;
     }
 }

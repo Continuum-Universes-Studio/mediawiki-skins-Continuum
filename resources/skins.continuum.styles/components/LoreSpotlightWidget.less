@@ -111,3 +111,21 @@
         color: @text-hover;
     }
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .lore-spotlight-widget {
+	background: var(--bg-panel);
+	border: 1px solid var(--cu-component-line);
+	border-inline-start: 3px solid var(--accent-alt, var(--accent-primary));
+	border-radius: 12px;
+	box-shadow: none;
+	color: var(--text-subtle);
+	padding: 0.85rem 1rem;
+}
+
+body.skin-continuum .mw-message-box {
+	border: 1px solid var(--cu-component-line) !important;
+	border-inline-start: 3px solid var(--accent-primary) !important;
+	border-radius: 12px;
+	box-shadow: none;
+}

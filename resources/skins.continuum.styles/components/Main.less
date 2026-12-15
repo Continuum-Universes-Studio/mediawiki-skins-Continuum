@@ -18,3 +18,51 @@ code {
     border-radius: 4px;
     padding: 2px 4px;
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum.page-Main_Page #mw-content-text .main-page_title img {
+	display: block;
+	height: auto;
+	margin-inline: auto;
+	max-width: 680px;
+	width: 100%;
+}
+
+body.skin-continuum.page-Main_Page #breadcrumbs2 {
+	display: none;
+}
+
+body.skin-continuum.page-Main_Page #contentSub {
+	margin: 0;
+}
+
+body.skin-continuum .category-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)) !important;
+	gap: 0.9rem;
+}
+
+body.skin-continuum .category-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--cu-component-line);
+	border-radius: 14px;
+	box-shadow: none;
+}
+
+body.skin-continuum .category-card:hover {
+	background: var(--bg-interactive);
+	border-color: var(--cu-component-line-strong);
+	transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+	body.skin-continuum .category-grid {
+		grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)) !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.skin-continuum .category-card {
+		transition: none;
+	}
+}

@@ -12,31 +12,28 @@
 	position: relative;
 	text-align: center;
 }
-.cdx-message--block {
-	background-color: var(--color-notice);
-	color: var(--color-white);
-	border: 1px solid var(--border-color-notice);
+.cdx-message--block,
+.cdx-message--success,
+.cdx-message--error,
+.cdx-message--warning,
+.cdx-message--info {
+	background-color: var(--bg-panel);
+	color: var(--text-base);
+	border: 1px solid var(--cu-component-line);
+	border-inline-start: 4px solid var(--status-notice, var(--accent-primary));
 	padding: 16px;
-	border-radius: 8px;
+	border-radius: 12px;
 	margin: 16px 0;
-} 
+}
 .cdx-message--success {
-	background-color: var(--color-success);
-	color: var(--color-white);
-	border: 1px solid var(--border-color-success);
+	border-inline-start-color: var(--status-success, var(--accent-primary));
 }
 .cdx-message--error {
-	background-color: var(--color-error);
-	color: var(--color-white);
-	border: 1px solid var(--border-color-error);
+	border-inline-start-color: var(--status-error, var(--accent-primary));
 }
 .cdx-message--warning {
-	background-color: var(--color-warning);
-	color: var(--color-white);
-	border: 1px solid var(--border-color-warning);
+	border-inline-start-color: var(--status-warning, var(--accent-primary));
 }
 .cdx-message--info {
-	background-color: var(--color-info);
-	color: var(--color-white);
-	border: 1px solid var(--border-color-info);
+	border-inline-start-color: var(--accent-secondary, var(--accent-primary));
 }

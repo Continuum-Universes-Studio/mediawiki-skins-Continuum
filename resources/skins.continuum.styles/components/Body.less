@@ -172,3 +172,45 @@ a:hover {
 .continuum-pinned-container {
     max-height: inherit;
 }
+
+/* Shared presentation across every color theme. */
+body.skin-continuum .continuum-body {
+	background: linear-gradient(180deg, var(--bg-alt), var(--bg-main) 24rem);
+	border: 1px solid var(--cu-component-line);
+	border-radius: 18px;
+	box-shadow: var(--cu-component-shadow);
+	padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+body.skin-continuum .mw-body .firstHeading,
+body.skin-continuum .mw-body .mw-heading h2,
+body.skin-continuum .mw-body .mw-heading h3 {
+	color: var(--text-base);
+}
+
+body.skin-continuum .mw-body .firstHeading {
+	font-size: clamp(1.8rem, 3vw, 2.7rem);
+	line-height: 1.2;
+}
+
+body.skin-continuum .mw-body .mw-heading2 {
+	border-bottom: 1px solid var(--cu-component-line);
+	margin-top: 2.5rem;
+	padding-bottom: 0.4rem;
+}
+
+body.skin-continuum .mw-body-content .mw-parser-output > p {
+	line-height: 1.72;
+}
+
+body.skin-continuum .continuum-body ol {
+	margin-left: 0 !important;
+	padding-inline-start: 1.6rem;
+}
+
+@media (max-width: 700px) {
+	body.skin-continuum .continuum-body {
+		border-radius: 14px;
+		padding: 1.15rem;
+	}
+}

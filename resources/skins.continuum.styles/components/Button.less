@@ -110,3 +110,8 @@ input[type="submit"]:active {
 .mw-rollback-link a {
     color: @text-base;
 }
+
+body.skin-continuum :is(a, button, input, select, textarea, .cdx-button):focus-visible {
+	outline: 2px solid var(--cu-component-focus) !important;
+	outline-offset: 3px;
+}

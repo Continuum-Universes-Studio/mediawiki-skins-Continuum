@@ -1,10 +1,9 @@
 @import '../variables.less';
 
 .ve-ce-surface-source.CodeMirror {
-    background: @bg-panel;
-    background-color: @color-black;
-    color: @color-white;
-    border: 1px solid @accent-primary;
+    background: var(--code-bg, var(--bg-panel));
+    color: var(--code-identifier, var(--text-base));
+    border: 1px solid var(--cu-component-line-strong);
     //border-radius: 4px;
     padding: 0 !important;
 	width: 100% !important;
